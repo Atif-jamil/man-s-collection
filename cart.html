@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Elite Men</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="shared css/style.css">
+</head>
+<body>
+    <!-- Same Navigation as index.html -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <!-- Copy navigation from index.html -->
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <h1 class="mb-5">YOUR SHOPPING CART</h1>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-items">
+                        <!-- Cart Item 1 -->
+                        <div class="cart-item">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="https://images.pexels.com/photos/2783873/pexels-photo-2783873.jpeg" class="img-fluid" alt="Product">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Chronograph Watch</h5>
+                                    <p class="text-muted">Premium Collection</p>
+                                    <p>Size: Medium</p>
+                                    <p>Color: Black</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control" value="1" min="1">
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <h5>$349.99</h5>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cart Item 2 -->
+                        <div class="cart-item">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg" class="img-fluid" alt="Product">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Oxford Leather Shoes</h5>
+                                    <p class="text-muted">Classic Collection</p>
+                                    <p>Size: 10</p>
+                                    <p>Color: Brown</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control" value="1" min="1">
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <h5>$199.99</h5>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="collections.html" class="btn btn-outline-dark">Continue Shopping</a>
+                        <button class="btn btn-dark">Update Cart</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="cart-summary mt-4 mt-lg-0">
+                        <h4 class="mb-4">ORDER SUMMARY</h4>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span>$549.98</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span>$15.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax</span>
+                            <span>$44.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <strong>Total</strong>
+                            <strong>$608.98</strong>
+                        </div>
+                        <a href="checkout.html" class="btn btn-gold w-100">Proceed to Checkout</a>
+                        
+                        <div class="mt-4">
+                            <h5>WE ACCEPT</h5>
+                            <img src="https://via.placeholder.com/300x50?text=Payment+Methods" alt="Payment Methods" class="img-fluid mt-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Same Footer as index.html -->
+    <footer>
+        <!-- Copy footer from index.html -->
+    </footer>
+
+    <!-- Same Scripts as index.html -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Cart-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Remove item buttons
+            document.querySelectorAll('.btn-danger').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.cart-item').remove();
+                    updateCartTotal();
+                });
+            });
+            
+            // Quantity changes
+            document.querySelectorAll('.form-control[type="number"]').forEach(input => {
+                input.addEventListener('change', updateCartTotal);
+            });
+        });
+        
+        function updateCartTotal() {
+            // Calculate new total based on quantities and prices
+            alert('Cart updated!');
+        }
+    </script>
+</body>
+</html>
